@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- PyScript -->
+    <link rel="stylesheet" href="https://pyscript.net/releases/2025.7.3/core.css">
+    <script type="module" src="https://pyscript.net/releases/2025.7.3/core.js"></script>
+
+    <title>Happy Birthday Ms. Onofre!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+        }
+
+        .container-main {
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .card-wrapper {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 600px;
+            animation: slideIn 0.8s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            font-size: 3em;
+            color: #764ba2;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 1.5em;
+            color: #667eea;
+            margin-bottom: 30px;
+            font-weight: bold;
+        }
+
+        .message {
+            font-size: 1.1em;
+            color: #333;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        .btn-container {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 1em;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            font-weight: bold;
+        }
+
+        .btn-confetti {
+            background: linear-gradient(135deg, #9333ea 0%, #7e22ce 100%);
+            color: white;
+        }
+
+        .btn-confetti:hover {
+            transform: scale(1.1);
+            box-shadow: 0 10px 30px rgba(147, 51, 234, 0.4);
+        }
+
+        .btn-music {
+            background: linear-gradient(135deg, #a855f7 0%, #9333ea 100%);
+            color: white;
+        }
+
+        .btn-music:hover {
+            transform: scale(1.1);
+            box-shadow: 0 10px 30px rgba(168, 85, 247, 0.4);
+        }
+
+        .emoji-dance {
+            font-size: 2.5em;
+            display: inline-block;
+            margin: 0 10px;
+        }
+
+        .confetti {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        @keyframes confettiFall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .wishes {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid #667eea;
+            font-size: 0.95em;
+            color: #555;
+        }
+
+        .wishes p {
+            margin: 8px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container-main">
+        <div class="card-wrapper">
+            <div>
+                <span class="emoji-dance">🎂</span>
+                <span class="emoji-dance">🎉</span>
+                <span class="emoji-dance">🎈</span>
+            </div>
+
+            <h1>HAPPY BIRTHDAY!</h1>
+            <div class="subtitle">Ms. Onofre!</div>
+
+            <div class="message">
+                Wishing you a day filled with joy, laughter, and wonderful moments!<br>
+                Thank you for being an amazing teacher and inspiration.
+            </div>
+
+            <div class="btn-container">
+                <button class="btn-confetti" id="confettiBtn">🎊 Celebrate!</button>
+                <button class="btn-music" id="musicBtn">🎵 Play Music</button>
+            </div>
+
+            <div class="wishes">
+                <p>May your day be as special as you are!</p>
+                <p>Surrounded by happiness and love</p>
+                <p>Here's to another wonderful year ahead!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript for Birthday Functions -->
+    <script>
+        // Global audio context
+        let audioContext = null;
+        
+        function getAudioContext() {
+            if (!audioContext) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                audioContext = new AudioContext();
+            }
+            return audioContext;
+        }
+        
+        function createConfetti() {
+            const colors = ['#f093fb', '#f5576c', '#667eea', '#764ba2', '#4facfe', '#00f2fe', '#FFD700', '#FF6B6B'];
+            
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                
+                const left = Math.random() * 100;
+                const delay = Math.random() * 0.5;
+                const duration = 2 + Math.random() * 2;
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                const size = 5 + Math.random() * 10;
+                
+                confetti.style.left = left + '%';
+                confetti.style.top = '-20px';
+                confetti.style.width = size + 'px';
+                confetti.style.height = size + 'px';
+                confetti.style.backgroundColor = color;
+                confetti.style.borderRadius = '50%';
+                confetti.style.animation = `confettiFall ${duration}s linear ${delay}s forwards`;
+                
+                document.body.appendChild(confetti);
+                
+                // Remove element after animation completes
+                setTimeout(() => {
+                    confetti.remove();
+                }, (duration + delay) * 1000);
+            }
+        }
+        
+        function playMusic() {
+            try {
+                const ctx = getAudioContext();
+                
+                // Resume audio context if suspended (required by browsers)
+                if (ctx.state === 'suspended') {
+                    ctx.resume().then(() => {
+                        playBirthdayMelody(ctx);
+                    });
+                } else {
+                    playBirthdayMelody(ctx);
+                }
+            } catch (e) {
+                console.error('Audio error:', e);
+                alert('Audio playback not supported on this device');
+            }
+        }
+        
+        function playBirthdayMelody(ctx) {
+            const notes = [
+                { freq: 392, duration: 0.4 },  // G4
+                { freq: 392, duration: 0.4 },  // G4
+                { freq: 440, duration: 0.8 },  // A4
+                { freq: 392, duration: 0.8 },  // G4
+                { freq: 523.25, duration: 0.8 }, // C5
+                { freq: 493.88, duration: 1.2 }, // B4
+
+                { freq: 392, duration: 0.4 },  // G4
+                { freq: 392, duration: 0.4 },  // G4
+                { freq: 440, duration: 0.8 },  // A4
+                { freq: 392, duration: 0.8 },  // G4
+                { freq: 587.33, duration: 0.8 }, // D5
+                { freq: 523.25, duration: 1.2 }, // C5
+
+                { freq: 392, duration: 0.4 },  // G4
+                { freq: 392, duration: 0.4 },  // G4
+                { freq: 783.99, duration: 0.8 }, // G5
+                { freq: 659.25, duration: 0.8 }, // E5
+                { freq: 523.25, duration: 0.8 }, // C5
+                { freq: 493.88, duration: 0.8 }, // B4
+                { freq: 440, duration: 1.2 },    // A4
+
+                { freq: 698.46, duration: 0.4 }, // F5
+                { freq: 698.46, duration: 0.4 }, // F5
+                { freq: 659.25, duration: 0.8 },   // E5
+                { freq: 523.25, duration: 0.8 },   // C5
+                { freq: 587.33, duration: 0.8 },   // D5
+                { freq: 523.25, duration: 1.2 }    // C5
+            ];
+            
+            let currentTime = ctx.currentTime;
+            
+            notes.forEach(note => {
+                // Create oscillator
+                const oscillator = ctx.createOscillator();
+                const gainNode = ctx.createGain();
+                
+                // Connect audio nodes
+                oscillator.connect(gainNode);
+                gainNode.connect(ctx.destination);
+                
+                // Set oscillator properties
+                oscillator.frequency.setValueAtTime(note.freq, currentTime);
+                oscillator.type = 'triangle';
+                
+                // Set volume envelope (attack, sustain, decay)
+                gainNode.gain.setValueAtTime(0, currentTime);
+                gainNode.gain.linearRampToValueAtTime(0.35, currentTime + 0.01);
+                gainNode.gain.setValueAtTime(0.35, currentTime + note.duration * 0.6);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, currentTime + note.duration);
+                
+                // Schedule note
+                oscillator.start(currentTime);
+                oscillator.stop(currentTime + note.duration);
+                
+                currentTime += note.duration;
+            });
+        }
+        
+        // Set up event listeners when DOM is ready
+        document.addEventListener('DOMContentLoaded', function() {
+            const confettiBtn = document.getElementById('confettiBtn');
+            const musicBtn = document.getElementById('musicBtn');
+            
+            if (confettiBtn) {
+                confettiBtn.addEventListener('click', createConfetti);
+            }
+            if (musicBtn) {
+                musicBtn.addEventListener('click', playMusic);
+            }
+        });
+    </script>
+</body>
+</html>
